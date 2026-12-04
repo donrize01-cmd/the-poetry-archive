@@ -1,3 +1,4 @@
+
 /* =========================================
    THE POETRY ARCHIVE
    V0.6 — POEM-SPECIFIC EFFECTS
@@ -34,83 +35,219 @@
     );
 }
 
-.wither-feather-page .floating-feather {
+.feather-field {
     position: absolute;
-
-    top: -20vh;
-    left: var(--x);
-
-    width: var(--size);
-    height: auto;
-
-    opacity: 0;
-
-    animation:
-        featherFall var(--duration)
-        linear infinite;
-
-    animation-delay: var(--delay);
-
-    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
-    transform-origin: center center;
-    will-change: transform, opacity;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
 }
 
-@keyframes featherFall {
+.wither-feather-page .feather {
+    position: absolute;
+    top: -12vh;
+    left: 0;
 
+    width: var(--feather-size, 42px);
+    height: calc(var(--feather-size, 42px) * 1.9);
+
+    opacity: 0.95;
+    pointer-events: none;
+
+    transform-origin: center;
+
+    animation:
+        feather-drift
+        var(--fall-duration, 34s)
+        linear infinite;
+
+    animation-delay: var(--delay, 0s);
+
+    filter: drop-shadow(
+        0 0 2px rgba(145, 130, 150, 0.50)
+    );
+
+    will-change: transform;
+}
+
+
+
+/* =========================================
+   WITHER FEATHER — BLACK FEATHER DESIGN
+========================================= */
+
+/* Feather body */
+
+.wither-feather-page .feather::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 88%;
+
+    /* Fine, understated feather strands */
+
+    background:
+        repeating-linear-gradient(
+            145deg,
+            transparent 0px,
+            transparent 5px,
+            rgba(115, 108, 125, 0.13) 6px,
+            transparent 7px
+        ) left center / 52% 100% no-repeat,
+
+        repeating-linear-gradient(
+            35deg,
+            transparent 0px,
+            transparent 5px,
+            rgba(115, 108, 125, 0.11) 6px,
+            transparent 7px
+        ) right center / 48% 100% no-repeat,
+
+        /* Black body with subtle edge highlights */
+
+        linear-gradient(
+            100deg,
+            #29232d 0%,
+            #0d0c10 17%,
+            #030305 45%,
+            #060508 64%,
+            #201b25 92%,
+            #17131b 100%
+        );
+
+    /* Asymmetrical silhouette with irregular barbs */
+
+    
+    /* Slender, asymmetrical feather silhouette */
+
+    clip-path: polygon(
+        /* Narrow, pointed tip */
+        65% 0%,
+        70% 5%,
+        74% 12%,
+        77% 20%,
+
+        /* Right side: fuller upper vane */
+        79% 29%,
+        77% 37%,
+        79% 41%,
+        75% 47%,
+        76% 52%,
+
+        /* Right side: narrowing downward */
+        71% 61%,
+        68% 69%,
+        63% 77%,
+        58% 86%,
+        53% 94%,
+
+        /* Tapered bottom */
+        49% 100%,
+        47% 91%,
+
+        /* Left side: thinner and irregular */
+        45% 83%,
+        48% 76%,
+        46% 69%,
+        49% 61%,
+        47% 54%,
+        50% 46%,
+        49% 39%,
+        52% 30%,
+        53% 23%,
+        57% 15%,
+        60% 8%
+    );
+
+
+    transform: none;
+
+    filter: none;
+}
+
+/* Thin central quill */
+
+.wither-feather-page .feather::after {
+    content: "";
+
+    position: absolute;
+
+    top: 6%;
+    left: 66%;
+
+    width: 1.5px;
+    height: 102%;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(110, 100, 115, 0.08),
+        rgba(130, 120, 140, 0.4) 40%,
+        rgba(110, 100, 120, 0.55) 75%,
+        rgba(95, 85, 105, 0.55)
+    );
+
+    transform: rotate(5deg);
+    transform-origin: top center;
+
+    border-radius: 100%;
+}
+
+
+@keyframes feather-drift {
     0% {
         transform:
-            translate3d(0, -15vh, 0)
-            rotate(-12deg);
-
-        opacity: 0;
-    }
-
-    8% {
-        opacity: var(--opacity, 0.7);
+            translate3d(-12px, -15vh, 0)
+            rotate(-18deg);
     }
 
     25% {
         transform:
-            translate3d(18px, 25vh, 0)
-            rotate(10deg);
+            translate3d(16px, 25vh, 0)
+            rotate(12deg);
     }
 
     50% {
         transform:
-            translate3d(-14px, 52vh, 0)
-            rotate(-8deg);
+            translate3d(-15px, 55vh, 0)
+            rotate(-12deg);
     }
 
     75% {
         transform:
-        translate3d(22px, 82vh, 0)
-        rotate(12deg);
-
-        opacity: var(--opacity, 0.7);
+            translate3d(18px, 85vh, 0)
+            rotate(16deg);
     }
 
     100% {
         transform:
-            translate3d(-8px, 115vh, 0)
-            rotate(-10deg);
-
-        opacity: 0;
+            translate3d(-8px, 120vh, 0)
+            rotate(-20deg);
     }
 }
 
-@media (max-width: 650px) {
+.wither-feather-page .poem-header,
+.wither-feather-page .poem-body,
+.wither-feather-page .poem-navigation,
+.wither-feather-page .author-note-section,
+.wither-feather-page .dedication,
+.wither-feather-page .epigraph {
+    position: relative;
+    z-index: 1;
+}
 
-    .wither-feather-page .feather-extra {
-        display: none;
+@media (max-width: 768px) {
+    .wither-feather-page .feather {
+        opacity: 0.65;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .wither-feather-page .floating-feather {
-        display: none;
+    .wither-feather-page .feather {
         animation: none;
+        opacity: 0;
     }
-
 }
