@@ -2904,3 +2904,394 @@ body.lightning-impact .poem-page {
         font-size: 1.3rem;
     }
 }
+
+/* =========================================
+   V0.6 — POETRY FORMATTING TOOLKIT
+   Optional formatting for individual poems
+========================================= */
+
+.poem-body .stanza-whisper {
+    color: var(--text-soft);
+    font-style: italic;
+}
+
+.poem-body .stanza-italic {
+    font-style: italic;
+}
+
+.poem-body .stanza-pause {
+    margin-top: clamp(70px, 10vw, 120px);
+}
+
+.poem-body .stanza-indent {
+    padding-inline-start: clamp(24px 6vw, 72px);
+}
+
+.poem-body .stanza-center {
+    text-align: center;
+}
+
+.poem-body .stanza-dropcap:first-letter {
+    float: left;
+
+    margin: 0.08em 0.12em 0 0;
+
+    color: var(--accent-soft, #ba7b86);
+
+    font-size: 3.2em;
+    line-height: 0.85;
+}
+
+.poem-body .poem-emphasis {
+    color: var(--accent-soft, #ba7b86);
+    font-style: italic;
+}
+
+.poem-body .stanza-echo {
+    padding-left: 22px;
+
+    border-left: 2px solid
+        var(--accent-dark, #6e2b3d);
+}
+
+@media (max-width: 650px) {
+
+    .poem-body .stanza-dropcap:first-letter {
+        font-size: 2.5em;
+    }
+
+    .poem-body .stanza-echo {
+        padding-left: 15px
+    }
+}
+
+.poem-body .poem-loud {
+    font-size: 1.65rem;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.poem-body .poem-quiet {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    font-style: italic;
+}
+
+.poem-body .poem-spaced {
+    letter-spacing: 0.2rem;
+}
+
+.poem-body .poem-accent {
+    color: var(--accent-soft, #ba7b86);
+}
+
+.poem-body .poem-underline {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.poem-body .poem-strike {
+    text-decoration: line-through;
+    color: var(--text-soft);
+}
+
+.poem-body .stanza-right {
+    text-align: right;
+}
+
+.poem-body .stanza-compact {
+    line-height: 1.4;
+}
+
+.poem-body .stanza-expanded {
+    line-height: 2.8;
+}
+
+/* =========================================
+   EPIGRAPHS, DEDICATIONS, AUTHOR NOTES
+========================================= */
+
+.poem-frontmatter {
+    max-width: 650px;
+    margin-top: 45px;
+}
+
+.poem-dedication {
+    margin-bottom: 30px;
+}
+
+.poem-frontmatter-label {
+    display: block;
+    margin-bottom: 12px;
+
+    color: var(--accent-soft, #ba7b86);
+
+    font-size: 0.7rem;
+    letter-spacing: 0.16rem;
+    text-transform: uppercase;
+}
+
+.poem-dedication p {
+    margin: 0;
+
+    color: var(--text-soft);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.poem-epigraph {
+    margin: 0;
+    padding: 10px 0 10px 25px;
+
+    border-left: 2px solid
+        var(--accent-dark, #6e2b3d);
+}
+
+.poem-epigraph p {
+    margin: 0 0 12px;
+
+    color: var(--text-soft);
+
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.poem-epigraph cite {
+    display: block;
+
+    color: var(--text-muted);
+
+    font-size: 0.8rem;
+    font-style: normal;
+    line-height: 1.6;
+}
+
+.poem-author-note {
+    width: 100%;
+    max-width: 720px;
+
+    margin: 80px auto 0;
+    padding-top: 30px;
+
+    border-top: 1px solid
+        var(--line-color, var(--global-line));
+}
+
+.poem-author-note-label {
+    margin: 0 0 20px;
+
+    color: var(--accent-soft, #ba7b86);
+
+    font-size: 0.72rem;
+    letter-spacing: 0.16rem;
+    text-transform: uppercase;
+}
+
+.poem-author-note details {
+    border: 1px solid
+        var(--line-color, var(--global-line));
+
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.poem-author-note summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding: 22px 24px;
+
+    color: var(--text);
+
+    font-size: 1rem;
+    cursor: pointer;
+
+    list-style: none;
+}
+
+.poem-author-note summary::wedbkit-details-marker {
+    display: none;
+}
+
+.poem-author-note summary::after {
+    content: "+";
+
+    color: var(--accent-soft, #ba7b86);
+
+    font-size: 1.5rem;
+}
+
+.poem-author-note details[open] summary::after {
+    content: "-";
+}
+
+.poem-author-note summary:hover {
+    color: var(--accent-soft, #ba7b86);
+}
+
+.poem-author-note summary:focus-visible {
+    outline: 2px solid
+        var(--accent-soft, #ba7b86);
+
+    outline-offset: 3px;
+}
+
+.poem-author-note-content {
+    padding: 0 24px 24px;
+}
+
+.poem-author-note-content p {
+    margin: 0 0 16px;
+
+    color: var(--text-soft);
+
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.poem-author-note-content p:last-child {
+    margin-bottom: 0;
+}
+
+.poem-author-note + .poem-navigation {
+    margin-top: 65px
+}
+
+@media (max-width: 650px) {
+    .poem-frontmatter {
+        margin-top: 35px;
+    }
+
+    .poem-epigraph {
+        padding-left: 18px;
+    }
+
+    .poem-author-note {
+        margin-top: 65px;
+    }
+
+    .poem-author-note summary {
+        padding: 18px;
+    }
+
+    .poem-author-note-content {
+        padding: 0 18px 20px;
+    }
+}
+
+.poem-body .poem-line {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.poem-body .poem-line-step-1 {
+    padding-inline-start: 20px;
+}
+
+.poem-body .poem-line-step-2 {
+    padding-inline-start: 45px;
+}
+
+.poem-body .poem-line-step-3 {
+    padding-inline-start: 70px
+}
+
+@media (max-width: 650px) {
+    .poem-body .poem-line-step-1 {
+        padding-inline-start: 20px;
+    }
+
+    .poem-body .poem-line-step-2 {
+        padding-inline-start: 45px;
+    }
+
+    .poem-body .poem-line-step-3 {
+        padding-inline-start: 70px
+    }
+
+}
+
+.poem-body .sister-refrain .poem-line {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.poem-body .sister-refrain .poem-line:nth-child(2),
+.poem-body .sister-refrain .poem-line:nth-child(7) {
+    padding-inline-start: clamp(8px, 2vw, 20px);
+}
+
+.poem-body .sister-refrain .poem-line:nth-child(3),
+.poem-body .sister-refrain .poem-line:nth-child(6) {
+    padding-inline-start: clamp(16px, 4vw, 45px);
+}
+
+.poem-body .sister-refrain .poem-line:nth-child(4),
+.poem-body .sister-refrain .poem-line:nth-child(5) {
+    padding-inline-start: clamp(24px, 6vw, 70px);
+}
+
+.poem-body .sister-call {
+    color: var(--accent-soft, #e66a6a);
+}
+
+.poem-body .sister-final {
+    margin-top: clamp(80px, 10vw, 135px);
+
+    text-align: center;
+    color: var(--accent-soft, #e66a6a);
+
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.poem-body .poem-vertical {
+    display: inline-block;
+
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+
+    color: var(--accent-soft, #ba7b86);
+
+    letter-spacing: 0.12rem;
+    line-height: 1.4;
+}
+
+.poem-body.poem-width-narrow {
+    max-width: 480px;
+}
+
+.poem-body.poem-width-wide {
+    max-width: 900px;
+}
+
+.poem-body p.stanza-width-narrow {
+    max-width: 34ch;
+}
+
+.poem-body p.stanza-width-medium {
+    max-width: 50ch
+}
+
+@media (max-width: 650px) {
+    .poem-body .poem-vertical {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        letter-spacing: normal;
+    }
+}
+
+@media (max-width: 650px) {
+    .poem-body.poem-width-narrow,
+    .poem-body.poem-width-wide {
+        max-width: 100%;
+    }
+}

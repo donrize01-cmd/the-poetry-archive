@@ -1,0 +1,116 @@
+/* =========================================
+   THE POETRY ARCHIVE
+   V0.6 — POEM-SPECIFIC EFFECTS
+========================================= */
+
+.poem-effects-layer {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+/* =========================================
+   EFFECT 001 - WITHER FEATHER
+========================================= */
+
+.wither-feather-page > .poem-page {
+    position: relative;
+    z-index: 1;
+}
+
+.wither-feather-page .poem-effects-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 35%,
+        rgba(0, 0, 0, 0.28) 100%
+    );
+}
+
+.wither-feather-page .floating-feather {
+    position: absolute;
+
+    top: -20vh;
+    left: var(--x);
+
+    width: var(--size);
+    height: auto;
+
+    opacity: 0;
+
+    animation:
+        featherFall var(--duration)
+        linear infinite;
+
+    animation-delay: var(--delay);
+
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+@keyframes featherFall {
+
+    0% {
+        transform:
+            translate3d(0, -15vh, 0)
+            rotate(-12deg);
+
+        opacity: 0;
+    }
+
+    8% {
+        opacity: var(--opacity, 0.7);
+    }
+
+    25% {
+        transform:
+            translate3d(18px, 25vh, 0)
+            rotate(10deg);
+    }
+
+    50% {
+        transform:
+            translate3d(-14px, 52vh, 0)
+            rotate(-8deg);
+    }
+
+    75% {
+        transform:
+        translate3d(22px, 82vh, 0)
+        rotate(12deg);
+
+        opacity: var(--opacity, 0.7);
+    }
+
+    100% {
+        transform:
+            translate3d(-8px, 115vh, 0)
+            rotate(-10deg);
+
+        opacity: 0;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .wither-feather-page .feather-extra {
+        display: none;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wither-feather-page .floating-feather {
+        display: none;
+        animation: none;
+    }
+
+}
