@@ -460,3 +460,87 @@ if (document.readyState === "loading") {
     }
 
 })();
+
+/* =========================================
+   EFFECT 003 - ENCHANTINGS
+========================================= */
+
+function setupEnchantingsEffect() {
+    const page = document.querySelector('.enchanted-page');
+    if (!page) return;
+    const layer = page.querySelector('.poem-effects-layer');
+    if(!layer) return;
+    if (page.dataset.enchantingsReady === 'true') return;
+
+    page.dataset.enchantingsReady = 'true';
+
+    const aura = document.createElement('div');
+    aura.className = 'enchanting-aura';
+    aura.setAttribute('aria-hidden', 'true');
+
+    const field = document.createElement('div');
+    field.className = 'enchanting-field';
+    field.setAttribute('aria-hidden', 'true');
+
+    layer.append(aura, field);
+
+    const particleCount = window.innerWidth < 768 ? 16 : 28;
+
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'enchant-particle';
+        seedEnchantParticle(particle, true);
+        field.appendChild(particle);
+    }
+
+    const sparkleInterval = setInterval(() => {
+        if (document.documentElement.classList.contains('archive-effects-paused')) return;
+
+        const particles = field.querySelectorAll('.enchant-particle');
+        if (!particles.length) return;
+
+        const particle = particles[Math.floor(Math.random() * particles.length)];
+        particle.classList.remove('sparkle');
+        void particle.offsetWidth;
+        particle.classList.add('sparkle');
+
+        setTimeout(() => {
+            particle.classList.remove('sparkle');
+        }, 1200);
+    }, 1600);
+
+    page._enchantingsSparkleInterval = sparkleInterval;
+}
+
+function seedEnchantParticle(particle, initial = false) {
+    const rand = (min, max) => Math.random() * (max - min) + min;
+
+    particle.style.setProperty('--left', `${rand(2, 98).toFixed(2)}vw`);
+    particle.style.setProperty('--top', `${rand(6, 96).toFixed(2)}vh`);
+    particle.style.setProperty('--size', `${rand(4, 10).toFixed(2)}px`);
+    particle.style.setProperty('--opacity', `${rand(0.25, 0.85).toFixed(2)}`);
+    particle.style.setProperty('--drift-x', `${rand(-40, 40).toFixed(2)}px`);
+    particle.style.setProperty('--drift-y', `${rand(-120, -40).toFixed(2)}px`);
+    particle.style.setProperty('--float-duration', `${rand(10, 18).toFixed(2)}s`);
+    particle.style.setProperty('--twinkle-duration', `${rand(2.4, 4.8).toFixed(2)}s`);
+
+    if (initial) {
+        particle.style.setProperty('--float-delay', `${rand(-18, 0).toFixed(2)}s`);
+        particle.style.setProperty('--twinkle-delay', `${rand(-4.8, 0).toFixed(2)}s`);
+    } else {
+        particle.style.setProperty('--float-duration', `0s`);
+        particle.style.setProperty('--twinkle-duration', `0s`);
+    }
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        setupEnchantingsEffect,
+        { once: true }
+    );
+
+} else {
+    setupEnchantingsEffect();
+}

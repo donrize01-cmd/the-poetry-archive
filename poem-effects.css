@@ -800,3 +800,175 @@ html.archive-effects-paused .storm-page .storm-distant-bolt {
         display: none !important;
     }
 }
+
+/* =========================================
+   EFFECT 003 - ENCHANTINGS
+========================================= */
+
+.enchanted-page {
+    position: relative;
+    overflow-x: clip;
+    isolation: isolate;
+}
+
+.enchanted-page .poem-page,
+.enchanted-page .poem-container,
+.enchanted-page .poem-content,
+.enchanted-page .poem-body {
+    position: relative;
+    z-index: 2;
+}
+
+.enchanted-page .enchanting-aura,
+.enchanted-page .enchanting-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.enchanted-page .enchanting-aura {
+    z-index: 0;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(255, 186, 214, 0.10), transparent 32%),
+        radial-gradient(circle at 24% 72%, rgba(205, 160, 255, 0.08), transparent 28%),
+        radial-gradient(circle at 79% 42%, rgba(255, 226, 163, 0.06), transparent 24%);
+    filter: blur(18px);
+    opacity: 0.95;
+    animation: enchant-aura-breathe 10s ease-in-out infinite alternate;
+}
+
+.enchanted-page .enchanting-field {
+    z-index: 1;
+    overflow: hidden;
+}
+
+.enchanted-page .enchant-particle {
+    position: absolute;
+    left: var(--left);
+    top: var(--top);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    opacity: var(--opacity);
+    transform: translate3d(0, 0, 0,);
+    will-change: transform, opacity;
+    background:
+        radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(255, 245, 250, 0.55) 35%, rgba(255, 211, 236, 0.22) 58%, transparent 72%),
+        radial-gradient(circle, rgba(230, 184, 255, 0.25), transparent 70%);
+    box-shadow:
+        0 0 8px rgba(255, 196, 235, 0.22),
+        0 0 16px rgba(211, 168, 255, 0.16);
+    animation:
+        enchant-float var(--float-duration) linear infinite,
+        enchant-twinkle var(--twinkle-duration) ease-in-out infinite;
+    animation-delay: var(--float-delay), var(--twinkle-delay);
+}
+
+.enchanted-page .enchant-particle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 2px;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0.2);
+    background: rgba(255, 248, 240, 0.95);
+    box-shadow:
+        0 0 8px rgba(255, 238, 209, 0.9),
+        0 0 18px rgba(255, 187, 228, 0.45);
+}
+
+.enchanted-page .enchant-particle.sparkle::after {
+    animation: enchant-spark 1.15s ease-out 1;
+}
+
+.enchanted-page .poem-effect[data-effect="enchanted-pulse"] {
+    display: inline-block;
+    animation: enchant-line-pulse 3s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes enchant-aura-breathe {
+    0% {
+        opacity: 0.70;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes enchant-float {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    25% {
+        transform: translate3d(calc(var(--drift-x) * 0.35), calc(var(--drift-y) * 0.25), 0);
+    }
+    50% {
+        transform: translate3d(calc(var(--drift-x) * 0.7), calc(var(--drift-y) * 0.55), 0);
+    }
+    75% {
+        transform: translate3d(calc(var(--drift-x) * 0.45), calc(var(--drift-y) * 0.8), 0);
+    }
+    100% {
+        transform: translate3d(var(--drift-x), var(--drift-y), 0);
+    }
+}
+
+@keyframes enchant-twinkle {
+    0%, 100% {
+        opacity: calc(var(--opacity) * 0.55);
+    }
+    50% {
+        opacity: var(--opacity);
+    }
+}
+
+@keyframes enchant-spark {
+    0% {
+        opacity: 0;
+        width: 2px;
+        height: 2px;
+        transform: translate(-50%, -50%) rotate(45deg) scale(0.25);
+    }
+    25% {
+        opacity: 1;
+        width: 18px;
+        height: 18px;
+        transform: translate(-50%, -50%) rotate(45deg) scale(1);
+    }
+    60% {
+        opacity: 0.85;
+        width: 12px;
+        height: 12px;
+    }
+    100% {
+        opacity: 0;
+        width: 2px;
+        height: 2px;
+        transform: translate(-50%, -50%) rotate(45deg) scale(0.2);
+    }
+}
+
+@keyframes enchant-line-pulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 0 rgba(255, 200, 232, 0);
+    }
+    50% {
+        transform: scale(1.015);
+        text-shadow:
+            0 0 8px rgba(255, 205, 234, 0.22),
+            0 0 18px rgba(214, 169, 255, 0.18);
+    }
+}
+
+html.archive-effects-paused .enchanted-page .enchanting-aura,
+html.archive-effects-paused .enchanted-page .enchant-particle,
+html.archive-effects-paused .enchanted-page .enchant-particle::after,
+html.archive-effects-paused .enchanted-page .poem-effect[data-effect="enchanted-pulse"] {
+    animation-play-state: paused !important;
+}

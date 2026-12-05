@@ -20,9 +20,11 @@
     </style>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="poem-effects.css">
 </head>
 
-<body class="shattered-page">
+<body class="shattered-page enchanted-page">
+    <div class="poem-effects-layer" aria-hidden="true"></div>
     <nav class="site-nav">
         <a class="site-logo" href="index.html">
             The Poetry Archive
@@ -52,7 +54,7 @@
 
         <article class="poem-body">
             <p>
-                I'M ENCHANTED BY YOUR LOVE<br>
+                <span class="poem-effect" data-effect="enchanted-pulse">I'M ENCHANTED BY YOUR LOVE</span><br>
                 I FEEL MY WHOLE BODY HEATING UP<br>
                 FROM THE TIPS OF MY TIPPY TOES<br>
                 TO THE PEAK OF MY HAIR YOU RUFFLED<br>
@@ -154,7 +156,7 @@
                 LOOKING AT YOUR BEAUTY<br>
                 YOUR FACE, YOUR EYES, YOUR LIPS<br>
                 YOUR ENCHANTINGS<br>
-                YOU'RE ENCHANTING ME
+                <span class="poem-effect" data-effect="enchanted-pulse">YOU'RE ENCHANTING ME</span>
             </p>
 
             <p>
@@ -165,11 +167,11 @@
                 BE ENCHANTED BY MY LOVE<br>
                 MY DEDICATION, MY LOYALTY<br>
                 MY HEART<br>
-                MY SHATTERED HEART
+                <span class="poem-effect" data-effect="enchanted-pulse">MY SHATTERED HEART</span>
             </p>
 
             <p>
-                MY BROKEN HEART
+                <span class="poem-effect" data-effect="enchanted-pulse">MY BROKEN HEART</span>
             </p>
         </article>
 
@@ -205,6 +207,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="poem-effects.js"></script>
 </body>
 </html>
 
