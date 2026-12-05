@@ -400,7 +400,7 @@ if (document.readyState === "loading") {
                 bangObserver.disconnect();
             }
 
-        }, { passive: true });
+        }, { passive: true }); 
 
         function onEffectsChange() {
             clearTimeout(ambientTimer);
