@@ -294,7 +294,9 @@ if (document.readyState === "loading") {
                     return;
                 }
 
-                const position = 20 + Math.random() * 60;
+                const position = Math.random() > 0.5
+                    ? 8 + Math.random() * 20
+                    : 72 + Math.random() * 20;
 
                 distantBolt.style.left = `${position}%`;
 
@@ -310,6 +312,11 @@ if (document.readyState === "loading") {
 
                 ambient.classList.add("is-active");
                 distantBolt.classList.add("is-active");
+
+                setTimeout(() => {
+                    ambient.classList.remove("is-active");
+                    distantBolt.classList.remove("is-active");
+                }, 850);
 
                 scheduleDistantLightning();
 
@@ -374,6 +381,26 @@ if (document.readyState === "loading") {
         );
 
         bangObserver.observe(bang);
+
+        window.addEventListener("scroll", function() {
+            if (bangPlayed || !canAnimate()) {
+                return;
+            }
+
+            const rect = bang.getBoundingClientRect();
+
+            const triggerTop = window.innerHeight * 0.30;
+            const triggerBottom = window.innerHeight * 0.70;
+
+            if (
+                rect.top >= triggerTop &&
+                rect.top <= triggerBottom
+            ) {
+                playBang();
+                bangObserver.disconnect();
+            }
+
+        }, { passive: true });
 
         function onEffectsChange() {
             clearTimeout(ambientTimer);

@@ -582,83 +582,222 @@ html.archive-effects-paused
     }
 }
 
-.stoem-page .storm-distant-bolt {
+.storm-page .storm-distant-bolt {
     position: absolute;
 
-    top: -7vh;
+    top: -5vh;
     left: 55%;
 
-    width: clamp(110px, 15vw, 210px);
-    height: 75vh;
+    width: clamp(80px, 10vw, 135px);
+    height: 50vh;
 
     opacity: 0;
+    visibility: hidden;
+
     overflow: visible;
+    pointer-events: none;
 
     transform: translateX(-50%);
 
-    pointer-events: none;
-
     filter: drop-shadow(
-        0 0 5px rgba(145, 184, 255, 0.7)
+        0 0 4px rgba(160, 193, 255, 0.7)
     );
 }
 
-.storm-page .storm-distant-main {
-    fill: none;
+.storm-page .storm-distant-bolt path {
+    fill: none !important;
 
-    stroke: #dce9ff;
-    stroke-width: 3.5;
+    stroke: #d5eaff;
+    stroke-width: 2.5;
 
-    stroke-linejoin: round;
     stroke-linecap: round;
+    stroke-linejoin: round;
+
+    vector-effect: non-scaling-stroke;
 }
 
-.storm-page .storm-distant-branch {
-    fill: none;
-
-    stroke: #a4c1f4;
-    stroke-width: 2;
-
-    stroke-linejoin: round;
-    stroke-linecap: round;
+.storm-page .storm-distant-bolt .storm-distant-branch {
+    stroke: #9dbbe5;
+    stroke-width: 1.4;
 }
 
 .storm-page .storm-distant-bolt.is-active {
-    animation:
-        storm-distant-strike
-        1.5s linear 1;
+    visibility: visible;
+    animation: storm-thin-bolt 800ms linear 1;
 }
 
-@keyframes storm-distant-strike {
-
-    0%, 6%, 100% {
+@keyframes storm-thin-bolt {
+    0%, 100% {
         opacity: 0;
     }
 
-    10% {
+    8% {
         opacity: 0.85;
     }
 
-    17% {
-        opacity: 0.08;
+    14% {
+        opacity: 0.05;
     }
 
     24% {
-        opacity: 0.9;
+        opacity: 0.8;
     }
 
-    41% {
-        opacity: 0.5;
+    45% {
+        opacity: 0.3;
     }
 
-    60% {
+    62% {
         opacity: 0;
     }
 }
 
+.storm-page .storm-ambient-flash.is-active {
+    animation: storm-cloud-glimmer 800ms linear 1;
+}
+
+@keyframes storm-cloud-glimmer {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 0.13;
+    }
+
+    14% {
+        opacity: 0.02;
+    }
+
+    24% {
+        opacity: 0.095;
+    }
+
+    55% {
+        opacity: 0;
+    }
+}
+
+.storm-page .storm-impact {
+    z-index: 1100;
+    pointer-events: none;
+}
+
+.storm-page .storm-impact .lightning-svg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+}
+
+.storm-page .storm-impact .lightning-path {
+    fill: none !important;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    vector-effect: non-scaling-stroke;
+}
+
+.storm-page .storm-impact .lightning-core {
+    stroke: #f3f8ff;
+    stroke-width: 3;
+
+    filter: drop-shadow(
+        0 0 7px rgba(166, 207, 255, 0.9)
+    );
+}
+
+.storm-page .storm-impact .lightning-glow {
+    stroke: #85abf5;
+    stroke-width: 9;
+    opacity: 0.38;
+}
+
+.storm-page .storm-impact .lightning-branch {
+    stroke: #dceaff;
+    stroke-width: 1.7;
+}
+
+.storm-page .storm-impact .lightning-tendril {
+    stroke: #b8d7ff;
+    stroke-width: 1.2;
+}
+
+.storm-page .storm-impact.is-active .lightning-svg {
+    animation: storm-main-bolt 1800ms linear 1;
+}
+
+@keyframes storm-main-bolt {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    15% {
+        opacity: 0.08;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    48% {
+        opacity: 0.75;
+    }
+
+    70% {
+        opacity: 0.22;
+    }
+
+    85% {
+        opacity: 0;
+    }
+}
+
+.storm-page .storm-impact.is-active::before {
+    animation: storm-main-flash 1800ms linear 1;
+}
+
+@keyframes storm-main-flash {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 0.35;
+    }
+
+    14% {
+        opacity: 0.04;
+    }
+
+    25% {
+        opacity: 0.32;
+    }
+
+    55% {
+        opacity: 0.05;
+    }
+
+    70% {
+        opacity: 0;
+    }
+}
+
+html.archive-effects-paused .storm-page .storm-distant-bolt {
+    animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .storm-page .storm-distant-bolt {
-        display: none;
-        animation: none;
+    .storm-page .storm-distant-bolt,
+    .storm-page .storm-impact {
+        display: none !important;
     }
 }
