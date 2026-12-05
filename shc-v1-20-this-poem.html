@@ -20,9 +20,53 @@
     </style>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="poem-effects.css">
 </head>
 
-<body class="shattered-page">
+<body class="shattered-page storm-page">
+
+    <div class="poem-effects-layer storm-atmosphere"
+        aria-hidden="true">
+
+        <div class="storm-rain"></div>
+        <div class="storm-ambient-flash"></div>
+
+        <svg
+            class="storm-distant-bolt"
+            viewBox="0 0 240 540"
+            preserveAspectRatio="xMidYMid meet"
+            aria-hidden="true"
+            focusable="false"
+        >
+
+            <path
+                class="storm-distant-main"
+                d="
+                    M 146 -15
+                    L 126 70
+                    L 148 102
+                    L 113 161
+                    L 129 210
+                    L 91 284
+                    L 109 322
+                    L 70 402
+                    L 79 440
+                    L 48 555
+                "
+            />
+
+            <path
+                class="storm-distant-branch"
+                d="
+                    M 91 284
+                    L 142 311
+                    L 153 353
+                    LL 188 382
+                "
+            />
+        </svg>
+
+    </div>
     <nav class="site-nav">
         <a class="site-logo" href="index.html">
             The Poetry Archive
@@ -251,12 +295,12 @@
         <p>Written by SMOKE</p>
     </footer>
 
-    <div class="lightning-flash" aria-hidden="true">
+    <div class="storm-impact" data-poem-effect aria-hidden="true">
 
         <svg
             class="lightning-svg"
             viewBox="0 0 1000 1000"
-            preserveAspectRation="none"
+            preserveAspectRatio="none"
         >
             <defs>
                 <filter id="lightning-glow" x="-100%" y="-100%" width="300%" height="300%">
@@ -365,5 +409,6 @@
         
     </div>
     <script src="script.js"></script>
+    <script src="poem-effects.js"></script>
 </body>
 </html>

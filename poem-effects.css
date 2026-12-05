@@ -70,14 +70,6 @@
     will-change: transform;
 }
 
-
-
-/* =========================================
-   WITHER FEATHER — BLACK FEATHER DESIGN
-========================================= */
-
-/* Feather body */
-
 .wither-feather-page .feather::before {
     content: "";
 
@@ -87,8 +79,6 @@
 
     width: 100%;
     height: 88%;
-
-    /* Fine, understated feather strands */
 
     background:
         repeating-linear-gradient(
@@ -107,8 +97,6 @@
             transparent 7px
         ) right center / 48% 100% no-repeat,
 
-        /* Black body with subtle edge highlights */
-
         linear-gradient(
             100deg,
             #29232d 0%,
@@ -119,37 +107,27 @@
             #17131b 100%
         );
 
-    /* Asymmetrical silhouette with irregular barbs */
-
-    
-    /* Slender, asymmetrical feather silhouette */
-
     clip-path: polygon(
-        /* Narrow, pointed tip */
         65% 0%,
         70% 5%,
         74% 12%,
         77% 20%,
 
-        /* Right side: fuller upper vane */
         79% 29%,
         77% 37%,
         79% 41%,
         75% 47%,
         76% 52%,
 
-        /* Right side: narrowing downward */
         71% 61%,
         68% 69%,
         63% 77%,
         58% 86%,
         53% 94%,
 
-        /* Tapered bottom */
         49% 100%,
         47% 91%,
 
-        /* Left side: thinner and irregular */
         45% 83%,
         48% 76%,
         46% 69%,
@@ -168,8 +146,6 @@
 
     filter: none;
 }
-
-/* Thin central quill */
 
 .wither-feather-page .feather::after {
     content: "";
@@ -249,5 +225,440 @@
     .wither-feather-page .feather {
         animation: none;
         opacity: 0;
+    }
+}
+
+/* =========================================
+   PAUSE BUTTON - STOP ANIMATIONS
+========================================= */
+
+html.archive-effects-paused .poem-effects-layer,
+html.archive-effects-paused .poem-effects-layer *,
+html.archive-effects-paused .poem-effects-layer::before,
+html.archive-effects-paused .poem-effects-layer::after,
+html.archive-effects-paused .poem-effects-layer *::before,
+html.archive-effects-paused .poem-effects-layer *::after,
+html.archive-effects-paused .poem-effects-layer::before,
+html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect],
+html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect] *,
+html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect]::before,
+html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect]::after,
+html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect] *::before,
+html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect] *::after {
+    animation-play-state: paused !important;
+}
+
+.archive-effects-toggle {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 100;
+
+    padding: 12px 18px;
+
+    background: rgba(30, 10, 32, 0.94);
+    color: #f4e5ee;
+
+    border: 1px solid rgba(200, 160, 185, 0.5);
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.02rem;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.archive-effects-toggle:hover {
+    background: rgba(73, 42, 64, 0.96);
+    border-color: rgba(230, 190, 210, 0.8);
+}
+
+.archive-effects-toggle:focus-visible {
+    outline: 2px solid #f4d4e5;
+    outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+    .archive-effects-toggle {
+        right: 12px;
+        bottom: 12px;
+
+        padding: 10px 14px;
+
+        font-size: 0.78rem;
+    }
+}
+
+/* =========================================
+   EFFECT 002 - THE THUNDERSTORM
+========================================= */
+
+.storm-page > .poem-page {
+    position: relative;
+    z-index: 1;
+}
+
+.storm-page .storm-rain,
+.storm-page .storm-ambient-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.storm-page .storm-rain {
+    overflow: hidden;
+}
+
+.storm-page .storm-drop {
+    position: absolute;
+
+    top: -20vh;
+    left: var(--x);
+    
+    width: 1px;
+    height: var(--length);
+
+    opacity: var(--opacity);
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(164, 183, 215, 0.56)
+    );
+
+    animation:
+        storm-rainfall
+        var(--duration)
+        linear infinite;
+
+    animation-delay: var(--delay);
+
+    will-change: transform;
+}
+
+@keyframes storm-rainfall {
+    from {
+        transform: translate3d(-30px, -20vh, 0);
+    }
+
+    to {
+        transform: translate3d(55px, 145vh, 0);
+    }
+}
+
+.storm-page .storm-ambient-flash {
+    background: #bdcce6;
+    opacity: 0;
+}
+
+.storm-page .storm-ambient-flash.is-active {
+    animation: storm-distant-glow 1.4s ease-out 1;
+}
+
+@keyframes storm-distant-glow {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    23% {
+        opacity: 0.085;
+    }
+
+    55% {
+        opacity: 0.035;
+    }
+}
+
+.storm-page .storm-impact {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1100;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.storm-page .storm-impact::before {
+    content:"";
+
+    position: absolute;
+    inset: 0;
+
+    background: #e9f2ff;
+    opacity: 0;
+}
+
+.storm-page .storm-impact.is-active::before {
+    animation: storm-impact-flash 1800ms ease-out 1;
+}
+
+@keyframes storm-impact-flash {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    14% {
+        opacity: 0.38;
+    }
+
+    40% {
+        opacity: 0.10;
+    }
+}
+
+.storm-page .lightning-svg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    overflow: visible;
+}
+
+.storm-page .storm-impact.is-active .lightning-svg {
+    animation: storm-bolt-show 1800ms ease-out 1;
+}
+
+@keyframes storm-bolt-show {
+    0%, 5%, 100% {
+        opacity: 0;
+    }
+
+    9% {
+        opacity: 1;
+    }
+
+    18% {
+        opacity: 0.25;
+    }
+
+    24% {
+        opacity: 1;
+    }
+
+    42% {
+        opacity: 0.9;
+    }
+
+    63% {
+        opacity: 0.4;
+    }
+
+    82% {
+        opacity: 0;
+    }
+}
+
+.storm-page .lightning-path {
+    fill: none;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    vector-effect: non-scaling-stroke;
+}
+
+.storm-page .lightning-core {
+    stroke: #f6fbff;
+    stroke-width: 3;
+
+    filter:
+        drop-shadow(0 0 4px #c5dfff)
+        drop-shadow(0 0 12px #80afff);
+}
+
+.storm-page .lightning-glow {
+    stroke: rgba(156, 199, 255, 0.8);
+    stroke-width: 13;
+
+    filter: url(#lightning-glow);
+}
+
+.storm-page .lightning-branch {
+    stroke: #e1f0ff;
+    stroke-width: 2;
+
+    filter: drop-shadow(0 0 5px #a5cafa);
+}
+
+.storm-page .lightning-tendril {
+    stroke: rgba(215, 235, 255, 0.9);
+    stroke-width: 1.2;
+}
+
+.storm-page .poem-effect[data-effect="lightning"] {
+    display: inline-block;
+}
+
+.storm-page
+.poem-effect[data-effect="lightning"].is-struck {
+    animation: storm-bang-glow 650ms ease-out 1;
+}
+
+@keyframes storm-bang-glow {
+    0%, 100% {
+        color: inherit;
+        text-shadow: none;
+        transform: scale(1);
+    }
+
+    20% {
+        color: #ffffff;
+
+        text-shadow:
+            0 0 12px #e9f2ff,
+            0 0 25px #a7caff;
+
+        transform: scale(1.12);
+    }
+
+}
+
+.storm-page.storm-jolting .poem-page {
+    animation: storm-jolt 320ms ease-out 1;
+}
+
+@keyframes storm-jolt {
+    0%, 100% {
+        transmore: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(-3px, 2px);
+    }
+
+    55% {
+        transform: translate(3px -2px);
+    }
+
+    78% {
+        transform: translate(-1px, 1px);
+    }
+}
+
+html.archive-effects-paused .storm-page .storm-drop,
+html.archive-effects-paused .storm-page .storm-ambient-flash,
+html.archive-effects-paused .storm-page .storm-impact::before,
+html.archive-effects-paused .storm-page .lightning-svg,
+html.archive-effects-paused .storm-page .poem-page,
+html.archive-effects-paused 
+.storm-page .poem-effect[data-effect="lightning"] {
+    animation-play-state: paused !important;
+}
+
+@media (max-width: 650px) {
+    .storm-page .storm-drop {
+        opacity: calc(var(--opacity) * 0.7);
+    }
+
+    .storm-page .lightning-glow {
+        stroke-width: 9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .storm-page .storm-drop,
+    .storm-page .storm-ambient-flash,
+    .storm-page .storm-impact {
+        display: none;
+    }
+
+    .storm-page.storm-jolting .poem-page,
+    .storm-page
+    .poem-effect[data-effect="lightning"].is-struck {
+        animation: none !important;
+    }
+}
+
+.stoem-page .storm-distant-bolt {
+    position: absolute;
+
+    top: -7vh;
+    left: 55%;
+
+    width: clamp(110px, 15vw, 210px);
+    height: 75vh;
+
+    opacity: 0;
+    overflow: visible;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 0 5px rgba(145, 184, 255, 0.7)
+    );
+}
+
+.storm-page .storm-distant-main {
+    fill: none;
+
+    stroke: #dce9ff;
+    stroke-width: 3.5;
+
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.storm-page .storm-distant-branch {
+    fill: none;
+
+    stroke: #a4c1f4;
+    stroke-width: 2;
+
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.storm-page .storm-distant-bolt.is-active {
+    animation:
+        storm-distant-strike
+        1.5s linear 1;
+}
+
+@keyframes storm-distant-strike {
+
+    0%, 6%, 100% {
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.85;
+    }
+
+    17% {
+        opacity: 0.08;
+    }
+
+    24% {
+        opacity: 0.9;
+    }
+
+    41% {
+        opacity: 0.5;
+    }
+
+    60% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .storm-page .storm-distant-bolt {
+        display: none;
+        animation: none;
     }
 }
