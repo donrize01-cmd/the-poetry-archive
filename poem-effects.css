@@ -238,13 +238,12 @@ html.archive-effects-paused .poem-effects-layer::before,
 html.archive-effects-paused .poem-effects-layer::after,
 html.archive-effects-paused .poem-effects-layer *::before,
 html.archive-effects-paused .poem-effects-layer *::after,
-html.archive-effects-paused .poem-effects-layer::before,
-html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect],
-html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect] *,
-html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect]::before,
-html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect]::after,
-html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect] *::before,
-html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect] *::after {
+html.archive-effects-paused .poem-effects-layer::after [data-poem-effect],
+html.archive-effects-paused .poem-effects-layer::after [data-poem-effect] *,
+html.archive-effects-paused .poem-effects-layer::after [data-poem-effect]::before,
+html.archive-effects-paused .poem-effects-layer::after [data-poem-effect]::after,
+html.archive-effects-paused .poem-effects-layer::after [data-poem-effect] *::before,
+html.archive-effects-paused .poem-effects-layer::after [data-poem-effect] *::after {
     animation-play-state: paused !important;
 }
 
@@ -532,7 +531,7 @@ html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect] *::aft
 
 @keyframes storm-jolt {
     0%, 100% {
-        transmore: translate(0, 0);
+        transform: translate(0, 0);
     }
 
     25% {
@@ -540,7 +539,7 @@ html.archive-effects-paused .poem-effects-layer::after,[data-poem-effect] *::aft
     }
 
     55% {
-        transform: translate(3px -2px);
+        transform: translate(3px, -2px);
     }
 
     78% {
