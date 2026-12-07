@@ -686,11 +686,11 @@ html.archive-effects-paused
     position: absolute;
     
     top: 0;
-    left: 50%;
+    left: 63%;
     right: auto;
     bottom: auto;
 
-    width: min(85vw, 720px);
+    width: clamp(360px, 75vw, 1000px);
     height: 100%;
 
     transform: translateX(-50%);
@@ -851,7 +851,7 @@ html.archive-effects-paused .storm-page .storm-distant-bolt {
 .enchanted-page .enchant-particle {
     position: absolute;
     left: var(--left);
-    top: 110vh;
+    top: var(--top, 50vh);
     width: var(--size);
     height: var(--size);
     border-radius: 50%;
@@ -865,8 +865,8 @@ html.archive-effects-paused .storm-page .storm-distant-bolt {
         0 0 8px rgba(255, 196, 235, 0.22),
         0 0 16px rgba(211, 168, 255, 0.16);
     animation:
-        enchant-float var(--float-duration) linear infinite,
-        enchant-twinkle var(--twinkle-duration) ease-in-out infinite;
+        enchant-float var(--float-duration, 18s) ease-in-out infinite alternate,
+        enchant-twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
     animation-delay: var(--float-delay), var(--twinkle-delay);
 }
 
@@ -910,31 +910,11 @@ html.archive-effects-paused .storm-page .storm-distant-bolt {
     0% {
         transform: translate3d(0, 0, 0);
     }
-    25% {
-        transform: translate3d(
-            calc(var(--drift-x) * -0.3),
-            -35vh
-            0
-        );
-    }
-    50% {
-        transform: translate3d(
-            var(--drift-x),
-            -70vh
-            0
-        );
-    }
-    75% {
-        transform: translate3d(
-            calc(var(--drift-x) * -0.2),
-            -105vh
-            0
-        );
-    }
+    
     100% {
         transform: translate3d(
-            calc(var(--drift-x) * 0.4),
-            -145vh,
+            var(--drift-x, 18px),
+            -90px,
             0
         );
     }

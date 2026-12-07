@@ -516,9 +516,16 @@ function seedEnchantParticle(particle, initial = false) {
     const rand = (min, max) => 
         Math.random() * (max - min) + min;
 
+    const floatDuration = rand(26, 42)
+
     particle.style.setProperty(
         '--left', 
         `${rand(2, 98).toFixed(2)}vw`
+    );
+
+    particle.style.setProperty(
+        '--top', 
+        `${rand(6, 96).toFixed(2)}vh`
     );
 
     particle.style.setProperty(
