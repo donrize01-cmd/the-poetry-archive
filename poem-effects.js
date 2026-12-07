@@ -510,6 +510,7 @@ function setupEnchantingsEffect() {
     }, 1600);
 
     page._enchantingsSparkleInterval = sparkleInterval;
+    initEnchantingsTear(page, layer);
 }
 
 function seedEnchantParticle(particle, initial = false) {
@@ -578,4 +579,183 @@ if (document.readyState === "loading") {
 
 } else {
     setupEnchantingsEffect();
+}
+
+function initEnchantingsTear(page, layer) {
+
+    const trigger = page.querySelector(
+        ".enchant-tear-trigger"
+    );
+
+    if (!trigger) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    if (reducedMotion.matches) return;
+
+    const tearEffect = document.createElement("div");
+
+    tearEffect.className = "enchant-tear-effect";
+    tearEffect.setAttribute("data-poem-effect", "tear");
+    tearEffect.setAttribute("aria-hidden", "true");
+
+    const drop = document.createElement("span");
+
+    drop.className = "enchant-tear-drop";
+
+    drop.innerHTML = `
+        <svg
+            class="enchant-tear-art"
+            viewBox="0 0 36 56"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+        >
+            <defs>
+                <linearGradient
+                    id="enchant-tear-fill"
+                    x1="0%" y1="0%"
+                    x2="80%" y2="100%"
+                >
+                    <stop
+                        offset="0%"
+                        stop-color="#ffffff"
+                        stop-opacity="0.95"
+                    />
+                    <stop
+                        offset="45%"
+                        stop-color="#dfcaff"
+                        stop-opacity="0.75"
+                    />
+                    <stop
+                        offset="100%"
+                        stop-color="#8079ce"
+                        stop-opacity="0.4"
+                    />
+                </linearGradient>
+            </defs>
+
+            <path
+                d="
+                    M 18 2
+                    C 15 12, 7 24, 5 34
+                    C 2 46, 9 54, 18 54
+                    C 27 54, 34 46, 31 34
+                    C 29 24, 21 12, 18 2
+                    Z
+                "
+                fill="url(#enchant-tear-fill)"
+                stroke="#f9eaff"
+                stroke-opacity="0.75"
+                stroke-width="1.1"
+            />
+
+            <path
+                d="M 12 31 C 9 36, 9 43, 13 47"
+                fill="none"
+                stroke="#ffffff"
+                stroke-opacity="0.7"
+                stroke-width="2"
+                stroke-linecap="round"
+            />
+
+            <ellipse
+                cx="23"
+                cy="45"
+                rx="6"
+                ry="4"
+                fill="#ffffff"
+                opacity="0.12"
+            />
+        </svg>
+    `;
+
+    tearEffect.appendChild(drop);
+
+    const fragments = [
+        [-38, -18],
+        [-18, -34],
+        [14, -30],
+        [34, -12],
+        [-30, 14],
+        [22, 18]
+    ];
+
+    fragments.forEach(([x, y]) => {
+
+        const spark = document.createElement("span");
+
+        spark.className = "enchant-tear-spark";
+
+        spark.style.setProperty("--spark-x", `${x}px`);
+        spark.style.setProperty("--spark-y", `${y}px`);
+
+        tearEffect.appendChild(spark);
+    });
+
+    page.appendChild(tearEffect);
+
+    let played = false;
+    let inView = false;
+
+    function canPlay() {
+        return (
+            !reducedMotion.matches &&
+            !document.documentElement.classList.contains(
+                "archive-effects-paused"
+            )
+        );
+    }
+
+    function playTear() {
+
+        if (played || !canPlay()) return;
+
+        played = true;
+
+        tearEffect.classList.add("is-active");
+
+        observer.disconnect();
+    }
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            for (const entry of entries) {
+
+                inView = entry.isIntersecting;
+
+                if (inView) {
+                    playTear();
+                }
+            }
+
+        },
+        {
+            rootMargin: "-35% 0px -35% 0px",
+            threshold: 0
+        }
+    );
+
+    observer.observe(trigger);
+
+    document.addEventListener(
+        "archive:effects-change",
+        () => {
+
+            if (!played && inView) {
+                playTear();
+            }
+
+        }
+    );
+
+    drop.addEventListener("animationend", (event) => {
+
+        if (event.animationName === "enchant-tear-fall") {
+            tearEffect.classList.remove("is-active");
+        }
+
+    });
 }

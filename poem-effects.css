@@ -974,3 +974,145 @@ html.archive-effects-paused .enchanted-page .enchant-particle::after,
 html.archive-effects-paused .enchanted-page .poem-effect[data-effect="enchanted-pulse"] {
     animation-play-state: paused !important;
 }
+
+.enchanted-page .enchant-tear-trigger {
+    display: inline-block;
+}
+
+.enchanted-page .enchant-tear-effect {
+    position: fixed;
+    inset: 0;
+
+    z-index: 30;
+    pointer-events: none;
+
+    --tear-x: 84%;
+}
+
+.enchanted-page .enchant-tear-drop {
+    position: absolute;
+
+    top: -58px;
+    left: var(--tear-x);
+
+    width: 32px;
+    height: 48px;
+    margin-left: -16px;
+
+    opacity: 0;
+
+    filter:
+        drop-shadow(0 0 7px rgba(237, 204, 255, 0.7))
+        drop-shadow(0 0 16px rgba(192, 150, 255, 0.3));
+
+    will-change: transform, opacity;
+}
+
+.enchanted-page .enchant-tear-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.enchanted-page .enchant-tear-spark {
+    position: absolute;
+
+    left: var(--tear-x);
+    bottom: 58px;
+
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+
+    border-radius: 50%;
+
+    background: #ffe5ff;
+
+    box-shadow:
+        0 0 7px rgba(255, 230, 255, 0.95),
+        0 0 15px rgba(203, 168, 255, 0.65);
+
+    opacity: 0;
+}
+
+.enchanted-page
+.enchant-tear-effect.is-active
+.enchant-tear-drop {
+    animation:
+        enchant-tear-fall
+        1.8s
+        cubic-bezier(0.42, 0, 0.85, 1)
+        1 both;
+}
+
+.enchanted-page
+.enchant-tear-effect.is-active
+.enchant-tear-spark {
+    animation:
+        enchant-tear-burst
+        1.8s
+        linear
+        1 both;
+}
+
+@keyframes enchant-tear-fall {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    87% {
+        opacity: 1;
+        transform: translate3d(
+            7px,
+            calc(100dvh - 48px),
+            0
+        );
+    }
+
+    89%, 100% {
+        opacity: 0;
+        transform: translate3d(
+            7px,
+            calc(100dvh - 48px),
+            0
+        );
+    }
+}
+
+@keyframes enchant-tear-burst {
+    0%, 86% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.4);
+    }
+
+    88% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(
+            var(--spark-x),
+            var(--spark-y),
+            0
+        ) scale(0.15);
+    }
+}
+
+@media (max-width: 650px) {
+    .enchanted-page .enchant-tear-effect {
+        --tear-x: 85%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .enchanted-page .enchant-tear-effect {
+        display: none;
+    }
+}
