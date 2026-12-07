@@ -513,24 +513,52 @@ function setupEnchantingsEffect() {
 }
 
 function seedEnchantParticle(particle, initial = false) {
-    const rand = (min, max) => Math.random() * (max - min) + min;
+    const rand = (min, max) => 
+        Math.random() * (max - min) + min;
 
-    particle.style.setProperty('--left', `${rand(2, 98).toFixed(2)}vw`);
-    particle.style.setProperty('--top', `${rand(6, 96).toFixed(2)}vh`);
-    particle.style.setProperty('--size', `${rand(4, 10).toFixed(2)}px`);
-    particle.style.setProperty('--opacity', `${rand(0.25, 0.85).toFixed(2)}`);
-    particle.style.setProperty('--drift-x', `${rand(-40, 40).toFixed(2)}px`);
-    particle.style.setProperty('--drift-y', `${rand(-120, -40).toFixed(2)}px`);
-    particle.style.setProperty('--float-duration', `${rand(10, 18).toFixed(2)}s`);
-    particle.style.setProperty('--twinkle-duration', `${rand(2.4, 4.8).toFixed(2)}s`);
+    particle.style.setProperty(
+        '--left', 
+        `${rand(2, 98).toFixed(2)}vw`
+    );
 
-    if (initial) {
-        particle.style.setProperty('--float-delay', `${rand(-18, 0).toFixed(2)}s`);
-        particle.style.setProperty('--twinkle-delay', `${rand(-4.8, 0).toFixed(2)}s`);
-    } else {
-        particle.style.setProperty('--float-duration', `0s`);
-        particle.style.setProperty('--twinkle-duration', `0s`);
-    }
+    particle.style.setProperty(
+        '--size', 
+        `${rand(4, 10).toFixed(2)}px`
+    );
+    
+    particle.style.setProperty(
+        '--opacity', 
+        `${rand(0.25, 0.85).toFixed(2)}`
+    );
+    
+    particle.style.setProperty(
+        '--drift-x', 
+        `${rand(-40, 40).toFixed(2)}px`
+    );
+
+    particle.style.setProperty(
+        '--float-duration', 
+        `${floatDuration.toFixed(2)}s`
+    );
+
+    particle.style.setProperty(
+        '--twinkle-duration', 
+        `${rand(2.4, 4.8).toFixed(2)}s`
+    );
+
+    particle.style.setProperty(
+        '--float-delay', 
+        initial
+            ? `${rand(-floatDuration, 0).toFixed(2)}s`
+            : '0s'
+    );
+
+    particle.style.setProperty(
+        '--twinkle-delay', 
+        initial
+            ? `${rand(-4.8, 0).toFixed(2)}s`
+            : '0s'
+    );
 }
 
 if (document.readyState === "loading") {
