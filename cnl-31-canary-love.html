@@ -20,9 +20,14 @@
     </style>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="poem-effects.css">
 </head>
 
-<body class="canary-page">
+<body class="canary-page canary-heartbeat-page">
+    <div class="poem-effects-layer" aria-hidden="true">
+        <div class="canary-heartbeat-glow"></div>
+        <div class="canary-heartbeat-blush"></div>
+    </div>
     <nav class="site-nav">
         <a class="site-logo" href="index.html">
             The Poetry Archive
@@ -61,7 +66,7 @@
                 Little Miss, you've changed the way my brain works<br>
                 In your eyes, I know I'm close to perfect<br>
                 But the truth is, I know I'm far from it<br>
-                And girl, you're so beautiful<br>
+                <span data-canary-phase="warm">And girl, you're so beautiful</span><br>
                 When you put on the red dress next, I'll be there<br>
                 And I know what happened last time<br>
                 But you're not crying in a red dress anymore<br>
@@ -76,7 +81,7 @@
                 They're all words you've heard before<br>
                 So dance with me baby, even if it's raining<br>
                 Canary, your crimson wings will carry you through it<br>
-                I know you're strong enough,<br>
+                <span data-canary-phase="ghost">I know you're strong enough,</span><br>
                 I know you're beautiful enough<br>
                 Is it bad to have these guilty desires?<br>
                 Because baby, when they're not fulfilled,<br>
@@ -88,7 +93,7 @@
                 And all I want is to be by the sea<br>
                 Maritime peace or a kiss on the cheek<br>
                 The truth is, darling, this is another poem about you<br>
-                Because I'm too lovestruck to write anything else<br>
+                <span data-canary-phase="racing">Because I'm too lovestruck to write anything else</span><br>
                 Baby, you and I are onto something<br>
                 The flames of our love are burning strong<br>
                 The aching of my heart is duly noted<br>
@@ -100,7 +105,7 @@
                 And I'm just barely coming down now<br>
                 When we're holding hands, kissing and hugging<br>
                 Telling each other The Forever Story<br>
-                When you write my Canary Eulogy<br>
+                <span data-canary-phase="settling">When you write my Canary Eulogy</span><br>
                 And when I come back with my theatrics<br>
                 I know exactly what'll happen to us<br>
                 We are something, Canary<br>
@@ -117,7 +122,7 @@
                 I promise I don't do it on purpose<br>
                 I'm just fading now, slowly but surely<br>
                 But our hopeless romantic fantasies will live on<br>
-                We can skip the blah blah blah<br>
+                <span data-canary-phase="home">We can skip the blah blah blah</span><br>
                 We can skip the "they call me the General"<br>
                 Eating Chinese food, staying at my house tonight<br>
                 Reading and discussing your novels, your orgullo<br>
@@ -127,7 +132,7 @@
                 And at the end of it all,<br>
                 When we're cuddling and just talking and stuff<br>
                 I'll be a happy man, knowing you're my Canary<br>
-                Knowing you're my lover
+                <span data-canary-phase="final">Knowing you're my lover</span>
             </p>
         </article>
 
@@ -163,5 +168,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="poem-effects.js"></script>
 </body>
 </html>
