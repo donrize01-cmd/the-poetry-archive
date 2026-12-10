@@ -759,3 +759,207 @@ function initEnchantingsTear(page, layer) {
 
     });
 }
+
+/* =========================================
+   EFFECT 004 - CANARY LOVING
+========================================= */
+
+function initCanaryLoveMotes() {
+    const page = document.querySelector(
+        ".canary-heartbeat-page"
+    );
+
+    if (!page) return;
+
+    const layer = page.querySelector(
+        ".poem-effects-layer"
+    );
+
+    if (!layer) return;
+
+    if (layer.querySelector(".canary-love-motes")) {
+        return;
+    }
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) {
+        return;
+    }
+
+    const field = document.createElement("div");
+
+    field.className = "canary-love-motes";
+    field.setAttribute("aria-hidden", "true");
+
+    layer.appendChild(field);
+
+    const count = window.innerWidth < 768 ? 7 : 14;
+
+    const rand = (min, max) =>
+        Math.random() * (max - min) + min;
+
+    for (let i = 0; i < count; i++) {
+        const mote = document.createElement("span");
+
+        mote.className = "canary-love-mote";
+
+        const driftDuration = rand(18, 32);
+        const glowDuration = rand(3, 6);
+
+        mote.style.setProperty(
+            "--mote-x",
+            `${rand(4, 96).toFixed(2)}%`
+        );
+
+        mote.style.setProperty(
+            "--mote-y",
+            `${rand(5, 95).toFixed(2)}%`
+        );
+
+        mote.style.setProperty(
+            "--mote-size",
+            `${rand(5, 12).toFixed(2)}px`
+        );
+
+        mote.style.setProperty(
+            "--mote-drift-x",
+            `${rand(-24, 24).toFixed(2)}px`
+        );
+
+        mote.style.setProperty(
+            "--mote-drift-y",
+            `${rand(-35, -10).toFixed(2)}px`
+        );
+
+        mote.style.setProperty(
+            "--mote-drift-duration",
+            `${driftDuration.toFixed(2)}s`
+        );
+
+        mote.style.setProperty(
+            "--mote-glow-duration",
+            `${glowDuration.toFixed(2)}s`
+        );
+
+        mote.style.setProperty(
+            "--mote-drift-delay",
+            `${rand(-driftDuration, 0).toFixed(2)}s`
+        );
+
+        mote.style.setProperty(
+            "--mote-glow-delay",
+            `${rand(-glowDuration, 0).toFixed(2)}s`
+        );
+
+        field.appendChild(mote);
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initCanaryLoveMotes,
+        { once: true }
+    );
+} else {
+    initCanaryLoveMotes();
+}
+
+function initCanaryLoveEmotions() {
+    const page = document.querySelector(
+        "body.canary-heartbeat-page"
+    );
+
+    if (!page) return;
+
+    const markers = Array.from(
+        page.querySelectorAll(
+            ".poem-body [data-canary-phase]"
+        )
+    );
+
+    if (!markers.length) return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) {
+        return;
+    }
+
+    let updateScheduled = false;
+
+    function updateEmotionalState() {
+        updateScheduled = false;
+
+        if (document.documentElement.classList.contains(
+            "archife-effects-paused"
+        )) {
+            return;
+        }
+
+        const readingPoint = window.innerHeight * 0.55;
+
+        let currentPhase = "tender";
+
+        for (const marker of markers) {
+            const rect = marker.getBoundingClientRect();
+
+            const triggerPoint = 
+                marker.dataset.canaryPhase === "final"
+                ? window.innerHeight * 0.90
+                : readingPoint;
+
+            if (rect.top <= readingPoint) {
+                currentPhase = marker.dataset.canaryPhase;
+            } else {
+                break;
+            }
+        }
+
+        if (page.dataset.canaryPhase !== currentPhase) {
+            page.dataset.canaryPhase = currentPhase;
+        }
+    }
+
+    function scheduleUpdate() {
+        if (updateScheduled) return;
+
+        updateScheduled = true;
+
+        requestAnimationFrame(updateEmotionalState);
+    }
+
+    window.addEventListener(
+        "scroll",
+        scheduleUpdate,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        scheduleUpdate
+    );
+
+    window.addEventListener(
+        "pageshow",
+        scheduleUpdate
+    );
+
+    document.addEventListener(
+        "archive:effects-change",
+        scheduleUpdate
+    );
+
+    scheduleUpdate();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initCanaryLoveEmotions,
+        { once: true }
+    );
+} else {
+    initCanaryLoveEmotions
+}

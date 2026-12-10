@@ -1116,3 +1116,366 @@ html.archive-effects-paused .enchanted-page .poem-effect[data-effect="enchanted-
         display: none;
     }
 }
+
+/* =========================================
+   EFFECT 004 - CANARY LOVING
+========================================= */
+
+.canary-heartbeat-page > .poem-page {
+    position: relative;
+    z-index: 1;
+}
+
+.canary-heartbeat-page .canary-heartbeat-glow,
+.canary-heartbeat-page .canary-heartbeat-blush {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.canary-heartbeat-page .canary-heartbeat-glow {
+    z-index: 0;
+
+    background: radial-gradient(
+        ellipse at 50% 48%,
+        rgba(215, 85, 125, 0.28) 0%,
+        rgba(175, 55, 95, 0.15) 28%,
+        rgba(105, 22, 55, 0.06) 52%,
+        transparent 72%
+    );
+
+    opacity: 0.45;
+
+    transform: scale(0.96);
+
+    animation:
+        canary-heartbeat 2.4s ease-in-out infinite;
+}
+
+@keyframes canary-heartbeat {
+    0% {
+        opacity: 0.40;
+        transform: scale(0.96);
+    }
+    9% {
+        opacity: 0.80;
+        transform: scale(1.035);
+    }
+    17% {
+        opacity: 0.43;
+        transform: scale(0.98);
+    }
+    25% {
+        opacity: 0.95;
+        transform: scale(1.065);
+    }
+    35% {
+        opacity: 0.42;
+        transform: scale(0.97);
+    }
+    100% {
+        opacity: 0.40;
+        transform: scale(0.96);
+    }
+}
+
+.canary-heartbeat-page .canary-heartbeat-blush {
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 65%,
+            rgba(160, 43, 79, 0.14),
+            transparent 48%
+        ),
+    
+        radial-gradient(
+            ellipse at 100% 35%,
+            rgba(218, 91, 124, 0.12),
+            transparent 47%
+        ),
+
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(113, 35, 62, 0.12),
+            transparent 58%
+        );
+
+    opacity: 0.65;
+
+    animation:
+        canary-blush-breathe 10s ease-in-out infinite alternate;
+}
+
+@keyframes canary-blush-breathe {
+    from {
+        opacity: 0.45;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0.85;
+        transform: scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .canary-heartbeat-page .canary-heartbeat-glow,
+    .canary-heartbeat-page .canary-heartbeat-blush {
+        animation: none !important;
+        transform: none;
+    }
+
+    .canary-heartbeat-page .canary-heartbeat-glow {
+        opacity: 0.40;
+    }
+}
+
+.canary-heartbeat-page .canary-love-motes {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.canary-heartbeat-page .canary-love-mote {
+    position: absolute;
+
+    left: var(--mote-x);
+    top: var(--mote-y);
+
+    width: var(--mote-size);
+    height: var(--mote-size);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 218, 209, 0.85) 0%,
+        rgba(230, 115, 139, 0.45) 35%,
+        rgba(180, 65, 97, 0.1) 65%,
+        transparent 75%
+    );
+
+    box-shadow:
+        0 0 8px rgba(225, 108, 139, 0.18),
+        0 0 18px rgba(190, 75, 110, 0.1);
+
+    opacity: 0.35;
+
+    animation:
+        canary-mote-drift var(--mote-drift-duration) ease-in-out infinite alternate,
+        canary-mote-glow var(--mote-glow-duration) ease-in-out infinite alternate;
+
+    animation-delay:
+        var(--mote-drift-delay),
+        var(--mote-glow-delay);
+}
+
+@keyframes canary-mote-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(
+            var(--mote-drift-x),
+            var(--mote-drift-y),
+            0
+        );
+    }
+}
+
+@keyframes canary-mote-glow {
+    from {
+        opacity: 0.15;
+    }
+    to {
+        opacity: 0.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .canary-heartbeat-page .canary-love-motes {
+        display: none;
+    }
+}
+
+.canary-heartbeat-page {
+    --canary-beat-duration: 2.4s;
+    --canary-glow-strength: 1;
+    --canary-blush-strength: 1;
+    --canary-motes-strength: 1;
+}
+
+.canary-heartbeat-page[data-canary-phase="warm"] {
+    --canary-beat-duration: 2.1s;
+    --canary-glow-strength: 1.25;
+    --canary-blush-strength: 1.2;
+    --canary-motes-strength: 1;
+}
+
+.canary-heartbeat-page[data-canary-phase="ghost"] {
+    --canary-beat-duration: 3.2s;
+    --canary-glow-strength: 0.4;
+    --canary-blush-strength: 0.55;
+    --canary-motes-strength: 0.25;
+}
+
+.canary-heartbeat-page[data-canary-phase="racing"] {
+    --canary-beat-duration: 1.2s;
+    --canary-glow-strength: 1.65;
+    --canary-blush-strength: 1.45;
+    --canary-motes-strength: 1;
+}
+
+.canary-heartbeat-page[data-canary-phase="settling"] {
+    --canary-beat-duration: 2.6s;
+    --canary-glow-strength: 0.95;
+    --canary-blush-strength: 0.85;
+    --canary-motes-strength: 0.7;
+}
+
+.canary-heartbeat-page[data-canary-phase="home"] {
+    --canary-beat-duration: 2.8s;
+    --canary-glow-strength: 0.95;
+    --canary-blush-strength: 1.1;
+    --canary-motes-strength: 0.55;
+}
+
+.canary-heartbeat-page .canary-heartbeat-glow {
+    animation-duration: var(--canary-beat-duration);
+    filter: brightness(var(--canary-glow-strength));
+
+    transition: filter 1.5s ease-in-out;
+}
+
+.canary-heartbeat-page .canary-heartbeat-blush {
+    filter: brightness(var(--canary-blush-strength));
+
+    transition: filter 1.5s ease-in-out;
+}
+
+.canary-heartbeat-page.canary-love-motes {
+    opacity: var(--canary-motes-strength);
+
+    transition: opacity 1.5s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .canary-heartbeat-page .canary-heartbeat-glow,
+    .canary-heartbeat-page .canary-heartbeat-blush,
+    .canary-heartbeat-page .canary-love-motes {
+        transition: none;
+    }
+}
+
+.canary-heartbeat-page[data-canary-phase="final"] {
+    --canary-glow-strength: 1.2;
+    --canary-blush-strength: 1.15;
+    --canary-motes-strength: 0.45;
+}
+
+.canary-heartbeat-page[data-canary-phase="final"]
+.canary-heartbeat-glow {
+    animation: canary-final-heartbeat 3.4s ease-in-out 1 forwards;
+}
+
+@keyframes canary-final-heartbeat {
+    0% {
+        opacity: 0.45;
+        transform: scale(0.97);
+    }
+    12% {
+        opacity: 0.92;
+        transform: scale(1.065);
+    }
+    21% {
+        opacity: 0.42;
+        transform: scale(0.98);
+    }
+    36% {
+        opacity: 0.98;
+        transform: scale(1.085);
+    }
+    47% {
+        opacity: 0.48;
+        transform: scale(0.98);
+    }
+    68%, 100% {
+        opacity: 0.72;
+        transform: scale(1.02);
+    }
+}
+
+.canary-heartbeat-page[data-canary-phase="final"]
+.canary-heartbeat-blush {
+    animation: canary-final-blush 3.4s ease-out 1 forwards;
+}
+
+@keyframes canary-final-blush {
+    0% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+    45% {
+        opacity: 0.9;
+        transform: scale(1.055);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .canary-heartbeat-page[data-canary-phase="final"]
+    .canary-heartbeat-glow {
+        animation: none !important;
+        opacity: 0.65;
+        transform: none;
+    }
+
+    .canary-heartbeat-page[data-canary-phase="final"]
+    .canary-heartbeat-blush {
+        animation: none !important;
+        opacity: 0.8;
+        transform: none;
+    }
+}
+
+/* =========================================
+   EFFECT 005 - THE MONOLITH'S DEMANDS
+========================================= */
+
+.monolith-page {
+    position: relative;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 50% 38%, rgba(76, 102, 185, 0.08), transparent 34%),
+        radial-gradient(circle at 50% 78%, rgba(32, 58, 128, 0.14), transparent 40%),
+        linear-gradient(180deg, #04050d 0%, #03040a 46%, #010205 100%);
+}
+
+.monolith-page > *:not(.monolith-scene):not(script):not(style) {
+    position: relative;
+    z-index: 2;
+}
+
+.monolith-page .monolith-scene {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.monolith-page .monolith-atmosphere {
+    position: absolute;
+    inset: -10%;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(86, 124, 255, 0.08), transparent 28%),
+        radial-gradient(circle at 50% 68%, rgba(34, 60, 160, 0.10), transparent 36%);
+    filter: blur(10px);
+    opacity: 0.9;
+    animation: monolith-atmosphere-pulse 9s ease-in-out infinite alternate;
+}
